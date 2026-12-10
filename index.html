@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>KSFS+ Библиотека</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Верхняя панель (внутри Telegram дублирует навигацию компактно и показывает заголовок раздела) -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <button id="backBtn" class="icon-btn hidden" type="button" aria-label="Назад">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div id="brandMark" class="brand-mark" aria-hidden="true">K+</div>
+        <div class="topbar-titles">
+          <div id="headerTitle" class="topbar-title">KSFS+</div>
+          <div id="headerSub" class="topbar-sub">Библиотека знаний</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="searchTopBtn" class="icon-btn" type="button" aria-label="Поиск">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Основная область прокрутки -->
+    <main id="screen" class="screen" role="main">
+      <div class="loading-box">Загрузка каталога…</div>
+    </main>
+
+    <!-- Нижняя панель навигации -->
+    <nav class="tabbar" id="tabbar" aria-label="Разделы">
+      <button class="tab-item" type="button" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+        <span>Главная</span>
+      </button>
+      <button class="tab-item" type="button" data-tab="catalog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span>Каталог</span>
+      </button>
+      <button class="tab-item" type="button" data-tab="books">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21.5v-16z"/><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/></svg>
+        <span>Книги</span>
+      </button>
+      <button class="tab-item" type="button" data-tab="my">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12a1 1 0 011 1v16l-7-4-7 4V5a1 1 0 011-1z"/></svg>
+        <span>Моё</span>
+        <span id="myDot" class="tab-dot hidden"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Нижняя шторка перехода к уроку -->
+  <div id="lessonSheet" class="sheet-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="sheet-meta-wrap">
+          <div class="sheet-kicker" id="sheetKicker">Родной плеер Telegram</div>
+          <h2 class="sheet-title" id="sheetTitle"></h2>
+          <div class="sheet-sub" id="sheetSub"></div>
+        </div>
+        <button id="sheetCloseBtn" class="icon-btn" type="button" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="sheetHint" class="sheet-hint">
+        Урок откроется прямо в Telegram — можно убрать телефон в карман, слушать с погашенным экраном и на скорости 1.5x–2x.
+      </div>
+      <div id="sheetTimecodes" class="sheet-tc hidden"></div>
+      <div class="sheet-actions">
+        <button id="sheetOpenGroupBtn" class="btn-primary" type="button">
+          <span>Слушать в группе KSFS+</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l7 7-7 7M21 12H3"/></svg>
+        </button>
+        <button id="sheetToggleDoneBtn" class="btn-secondary" type="button">Отметить пройденным</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Короткое уведомление -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
