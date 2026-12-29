@@ -1,0 +1,317 @@
+/* Базовый каркас, навигация, доступность и движение */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.48;
+  -webkit-font-smoothing: antialiased;
+  scroll-padding-block-start: calc(var(--topbar-h) + var(--safe-top) + 12px);
+}
+
+body {
+  overscroll-behavior-y: none;
+}
+
+button, input, textarea, select, a {
+  font: inherit;
+  color: inherit;
+}
+
+button, a, [role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, .tab-item, .pill, .seg-btn, .sheet-handle {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+svg {
+  flex-shrink: 0;
+}
+
+/* Чёткий фокус с клавиатуры */
+:focus-visible {
+  outline: 2px solid var(--ring-focus);
+  outline-offset: 2px;
+}
+
+/* Подавление переходов при мгновенном переключении темы */
+.no-theme-transition,
+.no-theme-transition * {
+  transition-duration: 0ms !important;
+  animation-duration: 0ms !important;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 560px;
+  min-height: var(--app-height);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+/* Верхняя панель */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: calc(var(--space-2) + var(--safe-top)) var(--space-3) var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: calc(var(--topbar-h) + var(--safe-top));
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  flex: 1;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.topbar-titles {
+  min-width: 0;
+}
+
+.topbar-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-sub {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icon-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 130ms var(--ease-out), background-color 140ms ease;
+}
+
+.icon-btn:not(:disabled):active {
+  transform: scale(0.95);
+  background: var(--accent-soft);
+}
+
+.icon-btn[aria-pressed="true"] {
+  color: var(--accent);
+}
+
+.icon-btn svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* Основная область */
+.screen {
+  flex: 1;
+  padding: var(--space-4) var(--space-3) calc(var(--tabbar-h) + var(--safe-bottom) + var(--space-6));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.screen:focus {
+  outline: none;
+}
+
+.screen.screen-reader {
+  padding: 0 0 calc(84px + var(--safe-bottom));
+  gap: 0;
+  background: var(--surface);
+}
+
+/* Нижняя панель навигации */
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 560px;
+  z-index: 25;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 6px var(--space-2) calc(6px + var(--safe-bottom));
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.tab-item {
+  position: relative;
+  min-height: 50px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 120ms var(--ease-out), background-color 140ms ease, color 140ms ease;
+}
+
+.tab-item:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.tab-item svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+}
+
+.tab-item.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.tab-dot {
+  position: absolute;
+  top: 7px;
+  right: calc(50% - 17px);
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+/* Скелетон загрузки (без CLS) */
+.skeleton-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sk-card, .sk-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.sk-hero { height: 152px; }
+.sk-bar { height: 48px; border-radius: var(--radius-md); }
+.sk-row { height: 108px; }
+
+.sk-card::after, .sk-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+  transform: translateX(-100%);
+  animation: ksfs-shimmer 1.3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ksfs-shimmer {
+  to { transform: translateX(100%); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .icon-btn:hover { background: var(--accent-soft); }
+  .tab-item:not(.active):hover { background: var(--surface-alt); color: var(--text); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-card::after, .sk-bar::after {
+    animation: none;
+    opacity: 0.35;
+    transform: none;
+  }
+  .icon-btn,
+  .tab-item,
+  .card-interactive,
+  .sheet-backdrop,
+  .sheet-card,
+  .btn-primary,
+  .btn-secondary,
+  .btn-inline,
+  .toast {
+    transition-property: opacity, background-color, border-color, color;
+    transition-duration: 150ms;
+  }
+  .icon-btn:active,
+  .tab-item:active,
+  .card-interactive:active,
+  .btn-primary:active,
+  .btn-secondary:active,
+  .btn-inline:active {
+    transform: none;
+  }
+}

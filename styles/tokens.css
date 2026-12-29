@@ -1,0 +1,105 @@
+/* KSFS+ Design Tokens: 3-слойная система (Primitive → Semantic → Component) */
+
+:root {
+  /* Layer 1: Primitive */
+  --p-parchment-50: #f9f7f2;
+  --p-parchment-100: #f5f2eb;
+  --p-parchment-200: #eae5da;
+  --p-white: #ffffff;
+  --p-ink-900: #181c1a;
+  --p-ink-600: #505853;
+  --p-pine-950: #101412;
+  --p-pine-900: #181e1b;
+  --p-pine-850: #202824;
+  --p-pine-100: #edf2ef;
+  --p-pine-400: #9aa69f;
+  --p-emerald-700: #146347;
+  --p-emerald-400: #3eb385;
+  --p-green-700: #16653e;
+  --p-green-400: #52c694;
+  --p-amber-700: #875400;
+  --p-amber-400: #e3ac48;
+  --p-red-700: #b22a22;
+  --p-red-400: #f37b72;
+  --p-deep-ink: #081711;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-ar: "Readex Pro", "Geeza Pro", "SF Arabic", "Segoe UI", system-ui, sans-serif;
+
+  /* Safe areas Bot API 8.0+ */
+  --safe-top: calc(var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)) + var(--tg-content-safe-area-inset-top, 0px));
+  --safe-bottom: calc(var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + var(--tg-content-safe-area-inset-bottom, 0px));
+  --app-height: var(--tg-viewport-stable-height, 100dvh);
+
+  /* Layer 2: Semantic (Light default + Telegram themeParams fallback) */
+  color-scheme: light;
+  --bg: var(--tg-theme-secondary-bg-color, var(--p-parchment-100));
+  --surface: var(--tg-theme-bg-color, var(--p-white));
+  --surface-alt: var(--tg-theme-section-bg-color, var(--p-parchment-50));
+  --surface-sunk: var(--p-parchment-200);
+  --text: var(--tg-theme-text-color, var(--p-ink-900));
+  --muted: var(--tg-theme-hint-color, var(--p-ink-600));
+  --accent: var(--tg-theme-button-color, var(--p-emerald-700));
+  --accent-text: var(--tg-theme-button-text-color, var(--p-white));
+  --accent-soft: rgba(20, 99, 71, 0.10);
+  --border: rgba(24, 28, 26, 0.10);
+  --border-strong: rgba(24, 28, 26, 0.18);
+  --success: var(--p-green-700);
+  --success-soft: rgba(22, 101, 62, 0.11);
+  --warning: var(--p-amber-700);
+  --warning-soft: rgba(135, 84, 0, 0.11);
+  --danger: var(--tg-theme-destructive-text-color, var(--p-red-700));
+  --danger-soft: rgba(178, 42, 34, 0.10);
+  --backdrop: rgba(16, 20, 18, 0.44);
+  --shadow-sheet: 0 -10px 36px rgba(16, 20, 18, 0.14);
+  --shadow-toast: 0 10px 28px rgba(16, 20, 18, 0.22);
+  --ring-focus: var(--accent);
+  --fade-edge: linear-gradient(to left, var(--bg), transparent);
+
+  /* Layer 3: Component */
+  --topbar-h: 58px;
+  --tabbar-h: 64px;
+  --reader-font-size: 17px;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg: var(--tg-theme-secondary-bg-color, var(--p-pine-950));
+  --surface: var(--tg-theme-bg-color, var(--p-pine-900));
+  --surface-alt: var(--tg-theme-section-bg-color, var(--p-pine-850));
+  --surface-sunk: #141916;
+  --text: var(--tg-theme-text-color, var(--p-pine-100));
+  --muted: var(--tg-theme-hint-color, var(--p-pine-400));
+  --accent: var(--tg-theme-button-color, var(--p-emerald-400));
+  --accent-text: var(--tg-theme-button-text-color, var(--p-deep-ink));
+  --accent-soft: rgba(62, 179, 133, 0.16);
+  --border: rgba(237, 242, 239, 0.11);
+  --border-strong: rgba(237, 242, 239, 0.22);
+  --success: var(--p-green-400);
+  --success-soft: rgba(82, 198, 148, 0.15);
+  --warning: var(--p-amber-400);
+  --warning-soft: rgba(227, 172, 72, 0.15);
+  --danger: var(--tg-theme-destructive-text-color, var(--p-red-400));
+  --danger-soft: rgba(243, 123, 114, 0.14);
+  --backdrop: rgba(0, 0, 0, 0.62);
+  --shadow-sheet: 0 -10px 40px rgba(0, 0, 0, 0.45);
+  --shadow-toast: 0 12px 30px rgba(0, 0, 0, 0.45);
+  --fade-edge: linear-gradient(to left, var(--bg), transparent);
+}

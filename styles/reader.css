@@ -1,0 +1,340 @@
+/* Режим чтения конспектов (Read): мера строки 60–75ch, арабский RTL Readex Pro */
+
+.reader-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.reader-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.reader-body {
+  padding: var(--space-5) var(--space-4) calc(96px + var(--safe-bottom));
+  max-width: 65ch;
+  margin: 0 auto;
+  width: 100%;
+  font-size: var(--reader-font-size);
+  line-height: 1.62;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.reader-header-block {
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.reader-h1 {
+  margin: 0;
+  font-size: 1.4em;
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.reader-subtitle {
+  margin: 0;
+  font-size: 0.92em;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.reader-resume-banner {
+  margin-bottom: var(--space-4);
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 13px;
+}
+
+.reader-resume-banner span {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.reader-resume-btn {
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 13px;
+  min-height: 44px;
+  padding: 0 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Заголовки разделов с запасом под липкую шапку */
+.reader-h2, .reader-h3 {
+  scroll-margin-top: calc(var(--topbar-h) + var(--safe-top) + 16px);
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.reader-h2 {
+  margin: 1.75em 0 0.65em;
+  font-size: 1.22em;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+
+.reader-h3 {
+  margin: 1.4em 0 0.5em;
+  font-size: 1.05em;
+  font-weight: 600;
+  line-height: 1.32;
+}
+
+.reader-p {
+  margin: 0 0 0.95em;
+  text-wrap: pretty;
+}
+
+.reader-list {
+  margin: 0 0 1em;
+  padding-left: 1.35em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+}
+
+.reader-list a,
+.reader-p a,
+.reader-source a,
+.reader-isnad a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+/* Определение (в матне) */
+.reader-definition {
+  margin: 0.6em 0 1.2em;
+  padding: 12px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-alt);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-size: 0.96em;
+  line-height: 1.56;
+}
+
+/* Арабская цитата (аят / хадис / слова учёных) */
+.ar-quote {
+  margin: 0.8em 0 1.2em;
+  padding: 14px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-alt);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ar-quote-text {
+  font-family: var(--font-ar);
+  direction: rtl;
+  text-align: right;
+  font-size: 1.28em;
+  line-height: 1.95;
+  letter-spacing: 0;
+  color: var(--text);
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+.ar-quote-line + .ar-quote-line {
+  margin-top: 6px;
+}
+
+.ar-quote-tr {
+  font-size: 0.94em;
+  line-height: 1.58;
+  color: var(--text);
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  text-wrap: pretty;
+}
+
+.ar-quote-tr p {
+  margin: 0;
+}
+
+.ar-quote-tr p + p {
+  margin-top: 6px;
+}
+
+/* Встроенные арабские термины внутри русского абзаца */
+.ar-inline {
+  font-family: var(--font-ar);
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-size: 1.12em;
+  line-height: 1.75;
+  letter-spacing: 0;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+.ar-nowrap {
+  white-space: nowrap;
+}
+
+/* Подпись источника и оценка иснада */
+.reader-source {
+  margin: 0.8em 0 0.25em;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.reader-isnad {
+  margin: -0.4em 0 1.2em;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* Кнопка ссылки на сноску */
+.fn-ref {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: super;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 6px;
+  margin: 0 2px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.fn-sheet-body {
+  font-size: 14px;
+  line-height: 1.56;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.fn-sheet-body a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Оглавление в шторке */
+.toc-sheet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 44dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.toc-item {
+  width: 100%;
+  min-height: 44px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.toc-item-sub {
+  padding-left: 24px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.toc-item:not(:disabled):active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Закреплённое снизу главное действие читалки */
+.reader-cta-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 560px;
+  z-index: 26;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 10px var(--space-3) calc(10px + var(--safe-bottom));
+}
+
+.footnotes-summary {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.footnotes-summary h2 {
+  margin: 0 0 var(--space-3);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.fn-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--muted);
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+.fn-row a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.fn-num {
+  min-width: 24px;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toc-item:hover { background: var(--surface-alt); }
+  .fn-ref:hover { background: var(--accent-soft); }
+}
